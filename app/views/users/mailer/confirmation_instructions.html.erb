@@ -1,0 +1,36 @@
+<div style="padding-left:15px;width:100%;background-color:#EEFFEE">
+	<h1>
+		<img src="http://manager.interbatuc.com.br/assets/lnbu-email.png"> Seja bem vindo ao INTERBATUC Manager
+	</h1>
+</div>
+
+<p>
+  <%= @resource.name %>, o INTERBATUC Manager tem como propósito fornecer uma plataforma elegante para credenciamento, regularização e confirmação de presença para a apresentação dos ritmistas do Interbatuc.
+	Para a segurança e saúde do sistema, o mesmo contém um controle de versionamento e rollback, o que proporcionará a longevidade e a consistência das informações em caso de falhas e irregularidades.
+</p>
+
+<p>
+	Caso encontre erros, tenha dúvidas, críticas ou sugestões para o nosso sistema entre em contato diretamente com o administrador por email <a href="mailto:administrador@lnbu.com.br">administrador@lnbu.com.br</a>
+</p>
+
+<% if @resource.is_admin? %>
+	<p>
+			Além disso, você foi denominado administrador do sistema e poderá fazer todas as alterações no nosso banco de dados. Cuidado ao usar este poder, alguma alterações podem ser <span style="color:red"><b>IRREVERSÍVEIS</b></span>!
+	</p>
+
+<% end %>
+<p>
+  Você esta a um passo de fazer parte do INTERBATUC Manager, basta clicar no seguinte link para confirmar o seu email. Após isso voce já pode usar o sistema para administrar e registrar seus ritmistas.
+</p>
+
+<p>
+	A sua Senha Temporária é: <span style="font-size:20px"><b>"<%= @resource.password %>"</b></span>
+</p>
+
+<h3><%= link_to 'CONFIRME O MEU EMAIL!', user_confirmation_url(confirmation_token: @token) %></h3>
+
+<br><br><br>
+<p>
+	Atenciosamente,<br>
+	Liga Nacional das Baterias Universitárias.	
+</p>

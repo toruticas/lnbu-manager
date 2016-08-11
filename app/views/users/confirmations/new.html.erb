@@ -1,0 +1,22 @@
+<section>
+	<div class="row" align="center">
+		<div class="col-md-4 col-md-offset-4 index-login-box">
+			<h2>Reenviar a Confirmação de Email</h2>
+			
+			<hr>
+
+			<%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
+			  <%= devise_error_messages! %>
+
+        <div class="input-group">
+          <%= f.email_field :email, autofocus: true, :class => "form-control", :placeholder=>"endereço de email" %>
+          <div class="input-group-addon">@</div>
+        </div>
+
+			  <div class="actions">
+			    <%= f.submit "Confirmar", :class=>"btn btn-md btn-primary", :style=>"width:100%;margin-top:10px" %>
+			  </div>
+			<% end %>
+		</div>
+	</div>
+</section>

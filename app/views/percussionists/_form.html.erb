@@ -1,0 +1,117 @@
+<%= form_for [@participant, @percussionist], multipart: true do |f| %>
+  <div class="row">
+    <div class="col-md-4" align="center">
+      <h3><i class="fa fa-bookmark-o"></i> Essencial</h3>
+      <p style="text-align:justify">
+        Estas informações são essencias para uma análise do sistema, elas tem um propósito estatístico e de análise imediata pelos moderadores. Seja minuscioso e corente em todas as informações que você expor aqui. Com base nessa informações o processo de credenciamento será mais rápido e todas as estatísticas deste interbatuc estarão disponibilizados no site da liga. Qualquer parâmetro errado ou fora do padrão tornará o ritmista como irregular.
+      </p>
+    </div>
+    <div class="col-md-7 col-md-offset-1" style="padding-top:23px">
+      <%= f.label "Nome Completo" %>
+      <%= f.text_field :name, :class=>"form-control", :placeholder=>"Nome informado no Documento Oficial." %>
+      <br>
+      <%= f.label "Apelido" %>
+      <%= f.text_field :nickname, :class=>"form-control", :placeholder=>"Caso não tenha, deixe em branco." %>
+      <br>
+      <%= f.label "Registro do Aluno" %>
+      <%= f.text_field :ra, :class=>"form-control", :placeholder=>"Registro do aluno informado no comprovante de matrícula." %>
+      <br>
+      <%= f.label "Curso Matriculado" %>
+      <%= f.text_field :course, :class=>"form-control", :placeholder=>"Curso informado no comprovante de matrícula." %>
+      <br>
+      <%= f.label "Instrumento" %>
+      <select id="select-instrument" class="form-control">
+        <option selected="selected" disabled="disabled"><b>Selecione um Instrumento</b></option>
+        <option value="Agôgô">Agôgô</option>
+        <option value="Caixa">Caixa</option>
+        <option value="Chocalho">Chocalho</option>
+        <option value="Cuíca">Cuíca</option>
+        <option value="Mestre">Mestre</option>
+        <option value="Repenique">Repenique</option>
+        <option value="Surdo">Surdo</option>
+        <option value="Tamborim">Tamborim</option>
+        <option value="Outro">Outro</option>
+      </select>
+      <span id="field-instrument">
+        <%= f.text_field :instrument, :class=>"form-control", :placeholder=>"Informe o instrumento que tocará no Interbatuc..." %>
+      </span>
+      <br>
+      <div class="row">
+        <div class="col-lg-6" align="center">
+          <div class="btn-group" data-toggle="buttons">
+            <label class="btn btn-default <%= @percussionist.freshman ? '' : 'active' %>">
+              Veterano <%= f.radio_button :freshman, false %>
+            </label>
+            <label class="btn btn-default <%= @percussionist.freshman ? 'active' : '' %>">
+              Bixo/Calouro <%= f.radio_button :freshman, true %>
+            </label>
+          </div>
+        </div>
+        <div class="col-lg-6" align="center">
+          <div class="btn-group" data-toggle="buttons">
+            <label class="btn btn-default <%= @percussionist.gender ? '' : 'active' %>">
+              Masculino <%= f.radio_button :gender, false %>
+            </label>
+            <label class="btn btn-default <%= @percussionist.gender ? 'active' : '' %>">
+              Feminino <%= f.radio_button :gender, true %>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-md-4" align="center">
+      <h3><i class="fa fa-bookmark-o"></i> Comprovantes</h3>
+      <p style="text-align:justify">
+        Os comprovantes devem ser coerentes com as informações essenciais inseridas. Aqueles que não possuírem hash no comprovante de matrícula deve notificar o mesmo no próprio campo de Hash. Use observações para coisas realmente essências, caso contrário deixe em branco.
+      </p>
+    </div>
+    <div class="col-md-7 col-md-offset-1">
+      <table class="table">
+        <p style="text-align:justify">
+          <%= f.label "Hash do Comprovante de Matrícula" %>
+          <%= f.text_field :enrollment_hash, :class=>"form-control", :placeholder=>"Caso não tenha, deixe em branco." %>
+          <br>
+
+          <%= f.label "Foto do Comprovante de Matrícula" %>
+          <br>
+          <%= f.file_field :enrollment_photo %>
+          <p class="help-block">Caso este esteja em PDF este arquivo será convertido em uma imagem JPG.</p>
+          <br>
+
+          <%= f.label "Foto do Documento" %>
+          <br>
+          <%= f.file_field :document %>
+          <p class="help-block">Caso este esteja em PDF este arquivo será convertido em uma imagem JPG.</p>
+          <br>
+
+          <%= f.label "Observações" %>
+          <%= f.text_field :note, :class=>"form-control", :placeholder=>"Caso não tenha, deixe em branco." %>
+          <br>
+        </tr>
+        <% if @percussionist.id %>
+        <tr>
+          <td class="timestamps-show" colspan="4" align="right">
+            <b>criado: </b><%= @percussionist.created_at.strftime("%d/%m/%Y às %H:%M:%S") %><br>
+            <b>atualizado: </b><%= @percussionist.updated_at.strftime("%d/%m/%Y às %H:%M:%S") %>
+          </td>
+        </tr>
+        <% end %>
+      </table>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-md-12" align="center">
+      <button type="submit" class="btn btn-lg btn-primary"><i class="fa fa-floppy-o"></i> Salvar</button>
+    </div>
+  </div>
+
+  <hr>
+<% end %>

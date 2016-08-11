@@ -1,0 +1,28 @@
+<section>
+  <div class="row" align="center">
+    <div class="col-md-4 col-md-offset-4  index-login-box">
+      <h2>Troque a Sua Senha</h2>
+        <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+          <%= devise_error_messages! %>
+          <%= f.hidden_field :reset_password_token %>
+
+          <%= f.label :password, "Nova Senha" %><br />
+          <em>(No mínimo <%= @minimum_password_length %> caracteres)</em>
+          <div class="input-group">
+            <%= f.password_field :password, autofocus: true, autocomplete: "off", :class => "form-control" %>
+            <div class="input-group-addon"><i class="fa fa-key"></i></div>
+          </div>
+          <br>
+          <%= f.label :password_confirmation, "Confirme a Nova Senha" %><br />
+          <div class="input-group">
+            <%= f.password_field :password_confirmation, autocomplete: "off", :class => "form-control" %>
+            <div class="input-group-addon"><i class="fa fa-key"></i></div>
+          </div>
+
+          <div class="actions">
+            <%= f.submit "Troca a Senha", :class=>"btn btn-md btn-primary", :style=>"width:100%;margin-top:10px" %>
+          </div>
+        <% end %>
+    </div>
+  </div>
+</section>

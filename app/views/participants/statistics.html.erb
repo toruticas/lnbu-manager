@@ -1,0 +1,167 @@
+<section class="container">
+  <div class="row">
+    <div class="col-lg-12" align="center">
+      <h1>
+        Estatística dos Ritmistas Credênciados<br>
+        <% if @participant %>
+          <small>(<%= @participant.name %>)</small>
+        <% else %>
+          <small>Estatística Geral</small>
+        <% end %>
+      </h1>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-lg-4" align="center">
+      <select class="form-control" onChange="document.location = this.value" value="GO">
+        <option disabled="true" selected="true">--Selecione a Estatística Aqui--</option> 
+        <option value="<%= statistics_participant_path("all") %>">ESTATÍSTICA GERAL</option>
+        <% @baterias.each do |b| %>
+          <option value="<%= statistics_participant_path(b[0]) %>"><%= b[1] %></option>
+        <% end %>
+      </select><br>
+      <div class="alert alert-success" role="alert">
+        <p>
+          Estas estatísticas são baseadas no que foi informado pelos membros de cada bateria participante da edição de 2015 do interbatuc.
+        </p>
+      </div>
+      <div class="alert alert-warning" role="alert">
+        <p>
+          As estatística podem apresentar incosistência nas informações pois alguns ritmistas foram associados à mais de um instrumento ou instrumento especial ou foi credenciado como não ritmista.
+        </p>
+      </div>
+      <div class="alert alert-danger" role="alert">
+        <%= link_to "<button class='btn btn-xs btn-danger'>JSON</button>".html_safe, statistics_participant_path(params[:id], format: "json")  %>
+        <%= link_to "<button class='btn btn-xs btn-danger'>XML</button>".html_safe, statistics_participant_path(params[:id], format: "xml")  %>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <%= high_chart("chart_instrument_all", @chart_all) do |c| %>
+        <%= raw "options.tooltip.formatter = function() {return '<b>'+ this.point.name +'</b>: '+ this.y;}"  %>
+        <%= raw "options.plotOptions.pie.dataLabels.formatter = function() { if (this.y > 5) return this.point.name; }"  %>
+      <% end %>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row"> 
+    <div class="col-lg-12">
+      <%= high_chart("chart_gender", @chart_gender) %>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-lg-12">
+      <%= high_chart("chart_freshman", @chart_freshman) %>
+    </div>
+  </div>
+
+  <% if params[:id] == "all" %>
+    <hr>
+
+    <div class="row">
+      <div class="col-lg-6" align="center">
+        <h3>Estatísticas dos Máximos <small>(absoluto)</small></h3>
+        <table class="table">
+          <tr>
+            <th>Total</th>
+            <td><%= @statistics[:maximos][:total] %></td>
+          </tr>
+          <tr>
+            <th>Homens</th>
+            <td><%= @statistics[:maximos][:homens] %></td>
+          </tr>
+          <tr>
+            <th>Mulheres</th>
+            <td><%= @statistics[:maximos][:mulheres] %></td>
+          </tr>
+          <tr>
+            <th>Bixos/Calouros</th>
+            <td><%= @statistics[:maximos][:bixos] %></td>
+          </tr>
+          <tr>
+            <th>Veteranos</th>
+            <td><%= @statistics[:maximos][:veteranos] %></td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-lg-6" align="center">
+        <h3>Estatísticas dos Mínimos <small>(absoluto)</small></h3>
+        <table class="table">
+          <tr>
+            <th>Total</th>
+            <td><%= @statistics[:minimos][:total] %></td>
+          </tr>
+          <tr>
+            <th>Homens</th>
+            <td><%= @statistics[:minimos][:homens] %></td>
+          </tr>
+          <tr>
+            <th>Mulheres</th>
+            <td><%= @statistics[:minimos][:mulheres] %></td>
+          </tr>
+          <tr>
+            <th>Bixos/Calouros</th>
+            <td><%= @statistics[:minimos][:bixos] %></td>
+          </tr>
+          <tr>
+            <th>Veteranos</th>
+            <td><%= @statistics[:minimos][:veteranos] %></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <hr>
+
+    <div class="row">
+      <div class="col-lg-6" align="center">
+        <h3>Estatísticas dos Máximos <small>(porcentagem)</small></h3>
+        <table class="table">
+          <tr>
+            <th>Homens</th>
+            <td><%= @statistics[:maximos_per][:homens] %></td>
+          </tr>
+          <tr>
+            <th>Mulheres</th>
+            <td><%= @statistics[:maximos_per][:mulheres] %></td>
+          </tr>
+          <tr>
+            <th>Bixos/Calouros</th>
+            <td><%= @statistics[:maximos_per][:bixos] %></td>
+          </tr>
+          <tr>
+            <th>Veteranos</th>
+            <td><%= @statistics[:maximos_per][:veteranos] %></td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-lg-6" align="center">
+        <h3>Estatísticas dos Mínimos <small>(porcentagem)</small></h3>
+        <table class="table">
+          <tr>
+            <th>Homens</th>
+            <td><%= @statistics[:minimos_per][:homens] %></td>
+          </tr>
+          <tr>
+            <th>Mulheres</th>
+            <td><%= @statistics[:minimos_per][:mulheres] %></td>
+          </tr>
+          <tr>
+            <th>Bixos/Calouros</th>
+            <td><%= @statistics[:minimos_per][:bixos] %></td>
+          </tr>
+          <tr>
+            <th>Veteranos</th>
+            <td><%= @statistics[:minimos_per][:veteranos] %></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  <% end %>
+</section>

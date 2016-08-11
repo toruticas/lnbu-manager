@@ -1,0 +1,52 @@
+<%= form_for @participant, multipart: true do |f| %>
+  <div class="row">
+    <div class="col-md-4" align="center">
+      <h3><i class="fa fa-bookmark-o"></i> Essencial</h3>
+      <p style="text-align:justify">
+        Estas informações são essencias para o evento e para a liga, por isso contamos com a sua ajuda para preencher e manter atualizado as informações da sua bateria. Além disso, estas informações estarão disponíveis na API do Interbatuc Manager e na página da Liga. Contamos com a sua colaboração para a Liga.
+      </p>
+    </div>
+    <div class="col-md-7 col-md-offset-1" style="padding-top:23px">
+      <%= f.label "Nome" %>
+      <%= f.text_field :name, :class=>"form-control" %>
+      <br>
+      <%= f.label "Descrição" %>
+      <%= f.text_field :university, :class=>"form-control" %>
+      <br>
+      <%= f.label "Contato" %>
+      <%= f.text_field :contact, :class=>"form-control" %>
+      <br>
+
+      <%= f.label "Adicionar Logo" %>
+      <br>
+      <%= f.file_field :avatar %>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-md-12" align="center">
+      <%= f.label "Descrição Completa" %>
+      <%= f.text_area :description, :class=>"form-control wysihtml5", :rows=>"20",:style=>"resize:none" %>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-md-12" align="center">
+      <button type="submit" class="btn btn-lg btn-primary"><i class="fa fa-floppy-o"></i> Salvar</button>
+    </div>
+  </div>
+
+  <hr>
+<% end %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.wysihtml5').each(function(i, elem) {
+      $(elem).wysihtml5();
+    });
+  })
+</script>

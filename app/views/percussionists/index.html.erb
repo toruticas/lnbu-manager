@@ -1,0 +1,101 @@
+<section class="container">
+  <div>
+    <div class="row">
+      <div class="col-md-12" align="center">
+      <% if @percussionists.empty? %>
+        <div class="alert alert-danger">
+        <% if current_user.participations.last == @participation %>
+          <h2>Você ainda não possui nenhum ritmista cadastrado!</h2>
+          <p>
+            São necessários no mínimo <strong style="color:black">20</strong> ritmistas e no máximo <strong style="color:black">40</strong> para que a sua bateria possui uma classificação no interbatuc.
+          </p>
+          <p>
+            Qualquer dúvida contate a organização da LNBU. <a href="mailto:contato@lnbu.com.br">contato@lnbu.com.br</a>
+          </p>
+          <br>
+          <p>
+            <%= link_to "Adicionar Primeiro Ritmista", new_participant_percussionist_path(@participant), :class=>"btn btn-lg btn-primary" %>
+          </p>
+        <% else %>
+          <p>
+            Esta bateria ainda não possui nenhum ritmista cadastrado.
+          </p>
+        <% end %>
+        </div>
+      <% end %>
+      </div>
+    </div>
+
+    <% unless @percussionists.empty? %>
+    <div class="row">
+      <div class="col-md-12" align="center">
+        <h1>
+          <strong>Listagem dos Ritmistas</strong>
+          <br>
+          <small>&#10092;<%= @participation.name %>&#10093;</small>
+        </h1>
+        <% if current_user.participations.last == @participation %>
+          <div style="float:right">
+            <% if DateTime.now < @edition.limit_date %>
+              <%= link_to "Adicionar Ritmista", new_participant_percussionist_path(@participant), :class=>"btn btn-xs btn-primary" %>
+            <% end %>
+          </div>
+        <% end %>
+
+        <hr>
+
+        <table class="row table table-striped table-hover">
+          <thead>
+            <tr>
+              <th class="col-xs-1"># id</th>
+              <th class="col-xs-1">RA</th>
+              <th class="col-xs-2">Nome</th>
+              <th class="col-xs-2">Curso</th>
+              <th class="col-xs-3">Código Verificador</th>
+              <th class="col-xs-1">Situação</th>
+              <th class="col-xs-1">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @percussionists.all.each do |percussionist| %>
+              <tr>
+                <td>#<%= percussionist.id %></td>
+                <td><%= percussionist.ra %></td>
+                <td><%= pretty_text(percussionist.name) %></td>
+                <td><%= pretty_text(percussionist.course) %></td>
+                <td><%= percussionist.enrollment_hash %></td>
+                <td>
+                  <% if percussionist.regular == 3 %>
+                    <span class="label label-success">Aprovado</span>
+                  <% elsif percussionist.regular == 2 %>
+                    <span class="label label-default">Em espera</span>
+                  <% elsif percussionist.regular == 1 %>
+                    <span class="label label-warning">Com observações</span>
+                  <% elsif percussionist.regular == 0 %>
+                    <span class="label label-danger">Irregular</span>
+                  <% end %>
+                </td>
+                <td>
+                  <div style="float:right">
+                    <%= link_to fa_icon("plus").html_safe, participant_percussionist_path(@participation, percussionist),
+                                :class=>"btn btn-xs btn-primary" %>
+                    <% if current_user.participations.last == @participation %>
+                      <%= link_to fa_icon("pencil-square-o").html_safe, edit_participant_percussionist_path(@participation, percussionist),
+                                  :class=>"btn btn-xs btn-success" %>
+                      <%= link_to fa_icon("trash-o").html_safe, participant_percussionist_path(@participation, percussionist),
+                                  method: :delete, data: { confirm: 'Are you sure?' },
+                                  :class=>"btn btn-xs btn-danger" %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% end %>
+  </div>
+
+  <hr>
+</section>

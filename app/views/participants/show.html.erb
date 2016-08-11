@@ -1,0 +1,48 @@
+<section class="container-fluid">
+  <div class="container">
+    <% if  current_user.is_analyst? %>
+    <div class="row">
+      <div class="col-md-12" align="center">
+        <div class="alert alert-danger">
+          <% if current_user.is_moderator? %>
+          Você é um moderador e está habilitado para validar o credenciamento dos ritmistas, bem como adicionar observações, alterar a regularidade dos ritmistas e verificar o credenciamento do ritmista na data da apresentação.
+          <% else %>
+          Vocé é um analista e está a habilidade para verificar o credenciamento dos ritmistas.
+          <% end %>
+          Como analista,  você tem a responsabilidade de verificar se o ritmista credenciamento é o mesmo do apresentado na hora do desafio bem como validar a presença do mesm no sistema.
+          <br>
+          <%= link_to "<h3>Ir para a sessão de credenciamento</h3>".html_safe, participant_percussionists_path(@participation) %>
+        </div>
+      </div>
+    </div>
+
+    <% end %>
+    <div class="row">
+      <div class="<%= @participation ? 'col-md-8' : 'col-md-12' %>" align="center">
+        <h1><%= @participant.name %></h1>
+        <h4><b>Universidade: </b> <%= @participant.university %></h4>
+       	<p><b>Contato: </b> <%= @participant.contact %> <br></p>
+      </div>
+      <% if @participation %>
+      <div class="col-md-4">
+        <h1><u>Informações</u></h1>
+        <b>Responsável da Edição:</b> <%= @user_email %> <br>
+        <b>Nº de Ritmistas Credenciados:</b> <%=  @participation.percussionists.size %>
+      </div>
+      <% end %>
+    </div>
+
+    <hr>
+
+    <div class="row">
+      <div class="col-md-6" align="center">
+    		<%= image_tag @participant.avatar_large_url, :class => "img-responsive"%>
+    	</div>
+      <div class="col-md-6" align="center">
+     		<div class="alert alert-warning">
+  	      <p><%= @participant.description.html_safe %></p>
+       	</div>
+      </div>
+    </div>
+  </div>
+</section>

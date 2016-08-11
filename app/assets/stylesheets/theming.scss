@@ -1,0 +1,360 @@
+// @font-face {
+//   font-family: 'PressStyle';
+//   font-style: normal;
+//   src: url(asset_path('press-style.ttf'));
+// }
+
+html, body {
+  height: 100%;
+  position: relative;
+  min-height: 100%;
+  /* The html and body elements cannot have any padding or margin. */
+}
+
+body {
+  padding-top: 80px;
+  font-family: 'ImpactRegular';
+  // margin: 50px 0 0 0;
+  background: #F5F5F5;
+  // margin-bottom: 60px;
+}
+
+.index-login-box {
+  margin-top: 50px;
+  padding: 30px;
+  border: solid 10px #EFEFEF;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  border-radius: 10px;
+
+  p {
+    margin-top: 20px;
+  }
+}
+
+.fa-index {
+  font-size: 200px;
+}
+
+.borderless td, .borderless th {
+     border-top: none !important;
+}
+
+
+table.barby-barcode { border-spacing: 0; width: 100px}
+tr.barby-row {}
+td.barby-cell { width: 3px; height: 63px; }
+td.barby-cell.on { background: #000; }
+
+.credential-success {
+  padding: 22px 10px 22px 10px;
+  color: #468847;
+  background-color: #dff0d8;
+  border-color: #d6e9c6;
+}
+
+.credential-danger{
+  padding: 22px 10px 22px 10px;
+  color: #b94a48;
+  background-color: #f2dede;
+  border-color: #eed3d7;
+}
+
+.page-break { display:block; clear:both; page-break-after:always; }
+
+.alert-popup {
+  margin-top: 50px;
+  position: absolute;
+  width: 100%;
+}
+
+.green-fluid {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  color: white;
+  background-color: #1E732D;
+
+  .section-content {
+    p {
+      text-align: justify;
+    }
+  }
+
+  h1, h2, h3, h4, h5 {
+    color: #0C3012;
+  }
+
+  a {
+    color: white;
+  }
+}
+
+.dotted-right {
+  border-right: 1px dotted #666;
+}
+
+.dotted-left {
+  border-left: 1px dotted #666;
+}
+
+.dark-fluid {
+  text-align: center;
+  padding-top: 30px;
+  padding-bottom: 30px;
+
+  background: #1F1F1F;
+
+  p {
+    color: #6C6C6C;
+  }
+
+  h4 {
+    color: #fff;
+  }
+}
+
+.sponsorship {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.countdown {
+  background-image: url(asset_path('header-background.jpg'));
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+  background-color: #FFCC29;
+  background-repeat: repeat-x;
+  text-align: center;
+  color: white;
+
+  padding-top: 150px;
+  padding-bottom: 150px;
+
+  margin-top: -50px;
+
+  p {
+    font-weight: bold;
+  }
+
+  h1 {
+    font-weight: bold;
+    margin: 40px 0 40px 0;
+  }
+
+  h5 {
+    color: #0CB65D;
+    font-weight: bold;
+    margin: 30px 0 30px 0;
+  }
+
+  strong {
+    font-size: 60px;
+  }
+
+  a {
+    color: white;
+    font-size: 25px;
+    margin-right: 40px;
+    transition:all 0.5s;
+  }
+
+  a:hover {
+    color: #0CB65D;
+    transition:all 0.5s;
+  }
+}
+
+footer {
+  // position: absolute;
+  // text-align: center;
+  color: #1E8AA2;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  width: 100%;
+  /* Set the fixed height of the footer here */
+  // height: 60px;
+
+  a {
+    color: #1E8AA2;
+  }
+
+  a:hover {
+    color: #1E8AA2;
+    text-decoration: underline;
+  }
+}
+
+// nav.navbar {
+//   background: rgba(0, 0, 0, 0.59);
+// }
+
+
+/*--------------------------------*/
+/***** grid for image effects *****/
+/*--------------------------------*/
+
+.grid {
+  position: relative;
+  margin: 0 auto;
+  padding: 1em 0 4em;
+  max-width: 1000px;
+  list-style: none;
+  text-align: center;
+}
+
+/* Common style */
+.grid figure {
+  position: relative;
+  float: left;
+  overflow: hidden;
+  margin: 10px 1%;
+  min-width: 320px;
+  max-width: 480px;
+  max-height: 360px;
+  width: 48%;
+  background: #ccc;
+  // background: #3085a3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.grid figure img {
+  position: relative;
+  display: block;
+  min-height: 100%;
+  max-width: 100%;
+  opacity: 0.8;
+}
+
+.grid figure figcaption {
+  padding: 2em;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 1.25em;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.grid figure figcaption::before,
+.grid figure figcaption::after {
+  pointer-events: none;
+}
+
+.grid figure figcaption,
+.grid figure figcaption > a {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Anchor will cover the whole item by default */
+/* For some effects it will show as a button */
+.grid figure figcaption > a {
+  z-index: 1000;
+  text-indent: 200%;
+  white-space: nowrap;
+  font-size: 0;
+  opacity: 0;
+}
+
+.grid figure h2 {
+  word-spacing: -0.15em;
+  font-weight: 300;
+}
+
+.grid figure h2 span {
+  font-weight: 800;
+}
+
+.grid figure h2,
+.grid figure p {
+  margin: 0;
+}
+
+.grid figure p {
+  letter-spacing: 1px;
+  font-size: 68.5%;
+}
+
+/*---------------*/
+/***** Sadie *****/
+/*---------------*/
+
+figure.effect-sadie figcaption::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: -webkit-linear-gradient(top, rgba(72,76,97,0) 0%, rgba(72,76,97,0.8) 75%);
+  background: linear-gradient(to bottom, rgba(72,76,97,0) 0%, rgba(72,76,97,0.8) 75%);
+  content: '';
+  opacity: 0;
+  -webkit-transform: translate3d(0,50%,0);
+  transform: translate3d(0,50%,0);
+}
+
+figure.effect-sadie h2 {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  color: #484c61;
+  -webkit-transition: -webkit-transform 0.35s, color 0.35s;
+  transition: transform 0.35s, color 0.35s;
+  -webkit-transform: translate3d(0,-50%,0);
+  transform: translate3d(0,-50%,0);
+}
+
+figure.effect-sadie figcaption::before,
+figure.effect-sadie p {
+  -webkit-transition: opacity 0.35s, -webkit-transform 0.35s;
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+figure.effect-sadie p {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 2em;
+  width: 100%;
+  opacity: 0;
+  -webkit-transform: translate3d(0,10px,0);
+  transform: translate3d(0,10px,0);
+}
+
+figure.effect-sadie:hover h2 {
+  color: #fff;
+  -webkit-transform: translate3d(0,-50%,0) translate3d(0,-40px,0);
+  transform: translate3d(0,-50%,0) translate3d(0,-40px,0);
+}
+
+figure.effect-sadie:hover figcaption::before ,
+figure.effect-sadie:hover p {
+  opacity: 1;
+  -webkit-transform: translate3d(0,0,0);
+  transform: translate3d(0,0,0);
+}
+
+.timestamps-show {
+  margin-top: 15px;
+  font-size: 11px;
+}
+
+#field-instrument {
+  display: none;
+}
+
+#brand-link {
+  display:inline;
+
+  img {
+    height: 30px;
+    margin-right: 10px;
+    margin-top: -3px;
+  }
+}
