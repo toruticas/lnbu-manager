@@ -4,6 +4,4 @@ Para Rodar:
 TODO
 	arrumar o stick footer
 	exportar para XML
-
 	translations de erros está quebrada
-	rodar o sendgrid

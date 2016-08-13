@@ -22,27 +22,97 @@ Participant.create(
     {
       :name => "GAPeria CAASO",
       :university => "Universidade de São Paulo - São Carlos",
-      :avatar => File.open("public/seeds/gaperia.png", "rb")
-     },
-     {
-      :name => "Percursão",
-      :university => "Unicamp - Liga das Engenharias",
-      :avatar => File.open("public/seeds/percursao.jpg", "rb")
-     },
-     {
-      :name => "Valorosa",
-      :university => "Unicamp - Computação",
-      :avatar => File.open("public/seeds/valorosa.jpg", "rb")
-     },
-     {
-      :name => "Estouro",
-      :university => "Universidade de São Paulo - Direito-RP",
-      :avatar => File.open("public/seeds/estouro.jpg", "rb")
+      :avatar => File.open("public/seeds/GAPeria.png", "rb")
      },
      {
       :name => "Doroteia",
       :university => "Universidade de São Paulo - Farma-RP",
-      :avatar => File.open("public/seeds/doroteia.jpg", "rb")
+      :avatar => File.open("public/seeds/Dorotéia.png", "rb")
+     },
+     {
+      :name => "Percursão",
+      :university => "Unicamp - Liga das Engenharias",
+      :avatar => File.open("public/seeds/PercUrsão.png", "rb")
+     },
+     {
+      :name => "Estouro",
+      :university => "Universidade de São Paulo - Direito-RP",
+      :avatar => File.open("public/seeds/Estouro.png", "rb")
+     },
+     {
+       :name => "Bandida",
+       :university => "Não definido",
+       :avatar => File.open("public/seeds/Bandida.png", "rb")
+     },
+     {
+      :name => "Batera",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Batera.png", "rb")
+     },
+     {
+      :name => "Batorada",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Batorada.png", "rb")
+     },
+     {
+      :name => "Batuccão",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Batuccão.png", "rb")
+     },
+     {
+      :name => "Besouteria",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Besouteria.png", "rb")
+     },
+     {
+      :name => "Carniceiros",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Carniceiros.png", "rb")
+     },
+     {
+      :name => "Desestrutura",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Desestrutura.png", "rb")
+     },
+     {
+      :name => "Imperial",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Imperial.png", "rb")
+     },
+     {
+      :name => "Infanteria",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Infanteria.png", "rb")
+     },
+     {
+      :name => "Lobatucada",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Lobatucada.png", "rb")
+     },
+     {
+      :name => "Pirateria",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Pirateria.png", "rb")
+     },
+     {
+      :name => "Rateria",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Rateria.png", "rb")
+     },
+     {
+      :name => "Tatubola",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Tatubola.png", "rb")
+     },
+     {
+      :name => "Ufscar",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Ufscar.png", "rb")
+     },
+     {
+      :name => "Ziriguidum",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Ziriguidum.png", "rb")
      },
   ]
 )
