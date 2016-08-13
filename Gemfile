@@ -16,6 +16,7 @@ gem 'sprockets', '3.6.3'
 gem 'devise'
 gem 'rails_admin'
 gem 'paperclip', '3.4.0'
+gem 'friendly_id', '~> 5.1.0'
 gem 'aws-sdk', '~> 1.61.0'
 
 gem "therubyracer"

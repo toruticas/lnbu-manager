@@ -1,4 +1,7 @@
 class Participation < ActiveRecord::Base
+  extend FriendlyId
+  friendly_id :name_and_edition, use: :slugged
+
   has_paper_trail
 
   belongs_to :participant
@@ -14,6 +17,10 @@ class Participation < ActiveRecord::Base
   validates :ca_2, length: {in: 2..255}
 
   after_initialize :init
+  
+  def name_and_edition
+    self.participant.name + " " + self.edition.year.to_s
+  end
 
   private
 
@@ -24,6 +31,6 @@ class Participation < ActiveRecord::Base
   end
 
   def set_name
-    self.name = self.participant.name + " " + self.edition.year.to_s
+    self.name = self.name_and_edition()
   end
 end

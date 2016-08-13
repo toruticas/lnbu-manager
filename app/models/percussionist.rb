@@ -1,4 +1,7 @@
 class Percussionist < ActiveRecord::Base
+  extend FriendlyId
+  friendly_id :ra, use: :slugged
+
   has_paper_trail
 
   belongs_to :participation
@@ -12,7 +15,7 @@ class Percussionist < ActiveRecord::Base
       :large=> ["1000x1000>", :jpg],
       :thumb=> ["100x100>", :jpg]
     },
-    :path => "/percussionist/:participation_name/documents/:style/:ra.:extension",
+    :path => "/percussionist/:participation_slug/documents/:style/:slug.:extension",
     :url => ':s3_domain_url'
 
   validates_attachment_content_type :enrollment_photo, :content_type => ['image/jpeg', 'image/png', 'application/pdf']
@@ -24,7 +27,7 @@ class Percussionist < ActiveRecord::Base
       :large=> ["1000x1000>", :jpg],
       :thumb => ["100x100>", :jpg]
     },
-    :path => "/percussionist/:participation_name/enrollment/:style/:ra.:extension",
+    :path => "/percussionist/:participation_slug/enrollment/:style/:slug.:extension",
     :url => ':s3_domain_url'
 
   validates_attachment_content_type :enrollment_photo, :content_type => ['image/jpeg', 'image/png', 'application/pdf']
@@ -40,12 +43,8 @@ class Percussionist < ActiveRecord::Base
   validates :moderator_note, length: {in: 0..255}
   validates :analyst_note, length: {in: 0..255}
 
-  def participant_name
-    self.participation.participant.name
-  end
-
-  def participation_name
-    self.participation.name
+  def participation_slug
+    self.participation.slug
   end
 
   def barcode

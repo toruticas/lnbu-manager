@@ -77,12 +77,12 @@
                 </td>
                 <td>
                   <div style="float:right">
-                    <%= link_to fa_icon("plus").html_safe, participant_percussionist_path(@participation, percussionist),
+                    <%= link_to fa_icon("plus").html_safe, participant_percussionist_path(@participation.participant.slug, percussionist),
                                 :class=>"btn btn-xs btn-primary" %>
                     <% if current_user.participations.last == @participation %>
-                      <%= link_to fa_icon("pencil-square-o").html_safe, edit_participant_percussionist_path(@participation, percussionist),
+                      <%= link_to fa_icon("pencil-square-o").html_safe, edit_participant_percussionist_path(@participation.participant.slug, percussionist),
                                   :class=>"btn btn-xs btn-success" %>
-                      <%= link_to fa_icon("trash-o").html_safe, participant_percussionist_path(@participation, percussionist),
+                      <%= link_to fa_icon("trash-o").html_safe, participant_percussionist_path(@participation.participant.slug, percussionist),
                                   method: :delete, data: { confirm: 'Are you sure?' },
                                   :class=>"btn btn-xs btn-danger" %>
                     <% end %>

@@ -1,8 +1,11 @@
 class Participant < ActiveRecord::Base
+  extend FriendlyId
+  friendly_id :name, use: :slugged
+
   has_paper_trail
-  
+
   has_many :participations
-  
+
   after_initialize :init
 
   has_attached_file :avatar,
@@ -13,7 +16,7 @@ class Participant < ActiveRecord::Base
       :thumb=>"150x150>"
     },
     :hash_secret => "participant_:id",
-    :path => "/participants/:style/:name.:extension",
+    :path => "/participants/:style/:slug.:extension",
     :url => ':s3_domain_url'
 
   validates_attachment_content_type :avatar, :content_type => /\Aimage\/.*\Z/
@@ -33,7 +36,7 @@ class Participant < ActiveRecord::Base
   end
 
   private
-  
+
   def init
     self.description ||= "Não há descrição no momento."
     self.contact ||= "Contato não informado."

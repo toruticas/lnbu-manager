@@ -243,9 +243,6 @@ pt-BR:
       score:
         one: Avaliação
         other: Avaliações
-      notice:
-        one: Notificação
-        other: Notificações
     attributes:
       participant:
         name: Nome
@@ -280,7 +277,6 @@ pt-BR:
         name: Nome
         nickname: Apelido
         gender: Sexo
-        notification: Notificação
         role: Permissão
         sign_in_count: Contador de Login
         password: Senha
@@ -315,7 +311,3 @@ pt-BR:
       score:
         value: Nota
         category: Quesito
-      notice:
-        notification: Corpo da Notificação
-        from: Remetente
-        read: Foi Lido?

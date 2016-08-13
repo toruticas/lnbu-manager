@@ -6,7 +6,7 @@ class ParticipantsController < ApplicationController
   end
 
   def show
-    @participant = Participant.find(params[:id])
+    @participant = Participant.friendly.find(params[:id])
     @participation = @participant.participations.last
     @edition = Edition.last
     if @participation.edition != @edition
@@ -21,14 +21,14 @@ class ParticipantsController < ApplicationController
   end
 
   def edit
-    @participant = Participant.find(params[:id])
+    @participant = Participant.friendly.find(params[:id])
     if current_user.last_participation != @participant
       redirect_to root_path
     end
   end
 
   def update
-    @participant = Participant.find(params[:id])
+    @participant = Participant.friendly.find(params[:id])
     if current_user.last_participation != @participant
       redirect_to root_path
     else
@@ -45,7 +45,7 @@ class ParticipantsController < ApplicationController
     if params[:id] == "all"
       @percussionists = Percussionist.all
     else
-      @participant = Participant.find(params[:id])
+      @participant = Participant.friendly.find(params[:id])
       @participation = @participant.participations.last
       @percussionists = @participation.percussionists
     end
@@ -427,10 +427,6 @@ class ParticipantsController < ApplicationController
     #            ],
     #            :center=> [750, 50], :size=> 100, :showInLegend=> false)
     # end
-  end
-
-  def method_name
-
   end
 
   def pie_chart(title, values)

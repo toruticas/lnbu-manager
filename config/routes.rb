@@ -3,8 +3,6 @@ Rails.application.routes.draw do
 
   get 'privacy' => 'pages#privacy'
   get 'contact' => 'pages#contact'
-  post 'notice' => 'pages#create_notice'
-  delete 'notice' => 'pages#notice'
 
   resources :participants do
     member do

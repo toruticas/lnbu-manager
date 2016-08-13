@@ -1,11 +1,7 @@
-Paperclip.interpolates :name do |attachment, style|
-  attachment.instance.name
+Paperclip.interpolates :slug do |attachment, style|
+  attachment.instance.slug
 end
 
-Paperclip.interpolates :participation_name do |attachment, style|
-  attachment.instance.participant_name
-end
-
-Paperclip.interpolates :ra do |attachment, style|
-  attachment.instance.ra
+Paperclip.interpolates :participation_slug do |attachment, style|
+  attachment.instance.participation_slug
 end

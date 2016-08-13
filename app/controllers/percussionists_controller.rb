@@ -25,11 +25,11 @@ class PercussionistsController < ApplicationController
   end
 
   def show
-  	@percussionist = @participation.percussionists.find(params[:id])
+  	@percussionist = @participation.percussionists.friendly.find(params[:id])
   end
 
   def edit
-  	@percussionist = @participation.percussionists.find(params[:id])
+  	@percussionist = @participation.percussionists.friendly.find(params[:id])
   end
 
   def create
@@ -48,7 +48,7 @@ class PercussionistsController < ApplicationController
   end
 
   def update
-    @percussionist = @participation.percussionists.find(params[:id])
+    @percussionist = @participation.percussionists.friendly.find(params[:id])
     if current_user.participations.last == @participation
       @percussionist.regular = (@percussionist.note.empty? ? 2 : 1)
       if @percussionist.update_attributes(percussionist_params)
@@ -70,7 +70,7 @@ class PercussionistsController < ApplicationController
   end
 
   def destroy
-    @percussionist = @participation.percussionists.find(params[:id])
+    @percussionist = @participation.percussionists.friendly.find(params[:id])
     if @percussionist.destroy
       flash[:notice] = "Ritmista excluído com sucesso!"
       redirect_to participant_percussionists_path(@participant)
@@ -93,7 +93,7 @@ class PercussionistsController < ApplicationController
     end
 
     def init_percussionist
-      @participant = Participant.find(params[:participant_id])
+      @participant = Participant.friendly.find(params[:participant_id])
       @participation = @participant.participations.last
     end
 

@@ -1,16 +1,14 @@
 class User < ActiveRecord::Base
   has_paper_trail
-  
+
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
   devise :database_authenticatable, :registerable, :confirmable,
          :recoverable, :rememberable, :trackable, :validatable
 
   has_many :participations
-  has_many :notices
 
   before_validation :generate_random_password, on: :create
-  after_create :create_welcome_message
 
   has_attached_file :avatar,
     :default_url => "user-default.png",
@@ -36,7 +34,7 @@ class User < ActiveRecord::Base
   def avatar_large_url
     avatar(:large)
   end
-  
+
   def last_participation
     begin
       self.participations.last.participant
@@ -66,17 +64,10 @@ class User < ActiveRecord::Base
   end
 
   private
-  
+
   def generate_random_password
     self.password ||= Devise.friendly_token.first(8)
     self.role ||= 10
     self.gender ||= 0
-  end
-
-  def create_welcome_message
-    self.notices.create(
-      :notification => "Seja Bem Vindo ao Interbatuc Manager!",
-      :read => false
-    )
   end
 end
