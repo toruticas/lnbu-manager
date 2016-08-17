@@ -13,24 +13,24 @@ Rails.application.configure do
   config.log_formatter = ::Logger::Formatter.new
   config.active_record.dump_schema_after_migration = false
 
-  config.action_mailer.default_url_options = { :host => ENV["MAILER_HOST"] }
+  config.action_mailer.default_url_options = { host: ENV["HOST"] }
   config.action_mailer.delivery_method = :smtp
 
   ActionMailer::Base.smtp_settings = {
-    :user_name => ENV["MAILER_USERNAME"],
-    :password => ENV["MAILER_PASSWORD"],
-    :address => ENV["MAILER_ADDRESS"],
-    :port => ENV["MAILER_PORT"],
-    :authentication => :plain,
-    :enable_starttls_auto => true
+    user_name: ENV["MAILER_USERNAME"],
+    password: ENV["MAILER_PASSWORD"],
+    address: ENV["MAILER_ADDRESS"],
+    port: ENV["MAILER_PORT"],
+    authentication: :plain,
+    enable_starttls_auto: true
   }
 
   config.paperclip_defaults = {
-    :storage => :s3,
-    :s3_credentials => {
-      :bucket => ENV["S3_BUCKET_NAME"],
-      :access_key_id => ENV["S3_ACCESS_KEY_ID"],
-      :secret_access_key => ENV["S3_SECRET_ACCESS_KEY"]
+    storage: :s3,
+    s3_credentials: {
+      bucket: ENV["S3_BUCKET_NAME"],
+      access_key_id: ENV["S3_ACCESS_KEY_ID"],
+      secret_access_key: ENV["S3_SECRET_ACCESS_KEY"]
     }
   }
 end

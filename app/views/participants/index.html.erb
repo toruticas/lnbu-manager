@@ -41,7 +41,7 @@
 							<th class="col-lg-1">Ritmistas</th>
 						</tr>
 						<% @participantions.each do |participantion| %>
-						<tr data-link="<%= participant_path(participantion.participant) %>"
+						<tr data-link="<%= participant_path(participantion.participant.slug) %>"
 								style="cursor:pointer">
 							<td>
 								<%= image_tag participantion.participant.avatar_thumb_url, width: 20 %>

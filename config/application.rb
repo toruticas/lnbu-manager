@@ -9,5 +9,7 @@ module TestApp
     config.active_record.raise_in_transactional_callbacks = true
     config.i18n.available_locales = [:en, :"pt-BR"]
     config.i18n.default_locale = :"pt-BR"
+
+    # Paperclip.options[:command_path] = "/usr/local/bin/identify"
   end
 end

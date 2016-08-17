@@ -10,30 +10,13 @@
 // Read Sprockets README (https://github.com/rails/sprockets#sprockets-directives) for details
 // about supported directives.
 //
-//= require sweetalert
 //= require jquery
 //= require jquery_ujs
 //= require twitter/bootstrap
 //= require bootstrap-wysihtml5
+//= require sweetalert
+//= require_tree .
+//= require_self
 //= require highcharts/highcharts
 //= require highcharts/highcharts-more
 //= require highcharts/highstock
-//= require_tree .
-//= require_self
-
-$(document).ready(function() {
-  $("tr[data-link]").click(function() {
-    window.location = $(this).data("link")
-  })
-
-  $("#select-instrument").change(function() {
-    if ($(this).val() === "Outro") {
-      $(this).hide();
-      $("#field-instrument").show();
-      $('#percussionist_instrument').val("");
-    } else {
-      $("#field-instrument").hide();
-      $('#percussionist_instrument').val($(this).val());
-    }
-  });
-});

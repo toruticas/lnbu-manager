@@ -114,6 +114,21 @@ Participant.create(
       :university => "Não definido",
       :avatar => File.open("public/seeds/Ziriguidum.png", "rb")
      },
+     {
+      :name => "Valorosa",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Valorosa.png", "rb")
+     },
+     {
+      :name => "Brejodum",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Brejodum.png", "rb")
+     },
+     {
+      :name => "Danada",
+      :university => "Não definido",
+      :avatar => File.open("public/seeds/Danada.png", "rb")
+     },
   ]
 )
 

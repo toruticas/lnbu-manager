@@ -1,7 +1,8 @@
 /tmp/
 /log/
 /test/
-/public/seeds/*
+/public/seeds/
+/public/assets/
 
 # Ignore application configuration
 /config/application.yml

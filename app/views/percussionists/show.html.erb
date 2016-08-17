@@ -36,12 +36,24 @@
 
   <div class="row" align="center">
   	<div class="col-md-6 col-sm-12">
+      <a href="<%= @percussionist.document.url %>" class="btn btn-md btn-default">
+        Visualizar arquivo original do documento oficial
+      </a>
+
+      <hr>
+
       <a href="<%= @percussionist.document_url_large %>">
   		  <%= image_tag @percussionist.document_url_large, class: "img-responsive" %>
       </a>
   	</div>
 
   	<div class="col-md-6 col-sm-12">
+      <a href="<%= @percussionist.enrollment_photo.url %>" class="btn btn-md btn-default">
+        Visualizar arquivo original do documento de matrícula
+      </a>
+
+      <hr>
+
       <a href="<%= @percussionist.enrollment_photo_url_large %>">
   		  <%= image_tag @percussionist.enrollment_photo_url_large, :class=>"img-responsive" %>
       </a>
