@@ -44,9 +44,16 @@
 <% end %>
 
 <script type="text/javascript">
-  $(document).ready(function(){
-    $('.wysihtml5').each(function(i, elem) {
-      $(elem).wysihtml5();
+  $(document).ready(function() {
+    $('.wysihtml5').wysihtml5({
+      toolbar: {
+        'blockquote': false,
+        'lists': false,
+        'html': false,
+        'link': false,
+        'image': false,
+        'smallmodals': false
+      }
     });
   })
 </script>

@@ -50,7 +50,7 @@ class PercussionistsController < ApplicationController
   def update
     @percussionist = @participation.percussionists.friendly.find(params[:id])
     if current_user.participations.last == @participation
-      @percussionist.regular = (@percussionist.note.empty? ? 2 : 1)
+      @percussionist.regular = (params[:percussionist][:note].empty? ? 2 : 1)
       if @percussionist.update_attributes(percussionist_params)
         flash[:notice] = "Ritmista atualizado com sucesso!"
         redirect_to participant_percussionists_path(@participant)
