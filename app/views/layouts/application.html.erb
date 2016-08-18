@@ -17,7 +17,7 @@
         <%= menu_item "Ritmistas", participant_percussionists_path(current_user.last_participation) %>
       <% end %>
 
-      <%= drop_down "<span class=\"glyphicon glyphicon-cog\"></span>".html_safe do %>
+      <%= drop_down "<i class=\"fa fa-cog\"></i>".html_safe do %>
         <% if current_user.is_admin? %>
           <%= menu_item "<button style=\"width:100%\" class=\"btn btn-xs btn-success\">Dashboard <i class=\"fa fa-tachometer\"></i></button>".html_safe, rails_admin_path %>
           <%= drop_down_divider %>
@@ -38,16 +38,17 @@
 <footer>
   <div class="container">
     <hr>
-    <span>
-      Desenvolvido por Rafael Mariano<br>
-      Liga Nacional de Baterias Universitárias
-    </span>
-
-    <span class="pull-right" style="text-align:right;">
-      <%= link_to "Estatística", statistics_participant_path("all") %> &bull;
-      <%= link_to "Privacidade", privacy_path %><br>
-      Todos os direitos reservados - 2016
-    </span>
+    <div class="row">
+      <div class="col-lg-6">
+        Desenvolvido por Rafael Mariano<br>
+        Liga Nacional de Baterias Universitárias
+      </div>
+      <div class="col-lg-6" align="right">
+        <%= link_to "Estatística", statistics_participant_path("all") %> &bull;
+        <%= link_to "Privacidade", privacy_path %><br>
+        Todos os direitos reservados - 2016
+      </div>
+    </div>
   </div>
 </footer>
 
