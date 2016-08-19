@@ -358,3 +358,13 @@ figure.effect-sadie:hover p {
     margin-top: -3px;
   }
 }
+
+.table {
+  table-layout:fixed;
+
+  td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

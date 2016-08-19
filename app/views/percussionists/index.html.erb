@@ -47,22 +47,20 @@
         <table class="row table table-striped table-hover">
           <thead>
             <tr>
-              <th class="col-xs-1"># id</th>
               <th class="col-xs-1">RA</th>
-              <th class="col-xs-2">Nome</th>
+              <th class="col-xs-3">Nome</th>
               <th class="col-xs-2">Curso</th>
               <th class="col-xs-3">Código verificador</th>
-              <th class="col-xs-1">Situação</th>
+              <th class="col-xs-2">Situação</th>
               <th class="col-xs-1">Ações</th>
             </tr>
           </thead>
           <tbody>
             <% @percussionists.all.each do |percussionist| %>
               <tr>
-                <td>#<%= percussionist.id %></td>
                 <td><%= percussionist.ra %></td>
-                <td><%= pretty_text(percussionist.name) %></td>
-                <td><%= pretty_text(percussionist.course) %></td>
+                <td><%= percussionist.name %></td>
+                <td><%= percussionist.course %></td>
                 <td><%= percussionist.enrollment_hash %></td>
                 <td>
                   <% if percussionist.regular == 3 %>
