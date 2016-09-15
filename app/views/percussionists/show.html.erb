@@ -32,10 +32,23 @@
   <div class="row">
     <div class="col-md-12 alert alert-warning" style="padding-left:30px;padding-right:30px">
       <div class="">
-        <i class="fa fa-exclamation-triangle"></i>
+        <i class="fa fa-quote-left"></i>
         <strong>Observações sobre o ritmista</strong>
-        <i class="fa fa-exclamation-triangle"></i> <br>
+        <i class="fa fa-quote-right"></i> <br>
         <%= @percussionist.note %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if !@percussionist.moderator_note.empty? && @percussionist.moderator_note != "Sem anotações do moderador." %>
+  <div class="row">
+    <div class="col-md-12 alert alert-danger" style="padding-left:30px;padding-right:30px">
+      <div class="">
+        <i class="fa fa-exclamation-triangle"></i>
+        <strong>Observações do moderador sobre o ritmista</strong>
+        <i class="fa fa-exclamation-triangle"></i> <br>
+        <%= @percussionist.moderator_note %>
       </div>
     </div>
   </div>

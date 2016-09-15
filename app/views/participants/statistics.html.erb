@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-lg-12" align="center">
       <h1>
-        Estatística dos Ritmistas Credênciados<br>
+        Estatística dos Ritmistas Credenciados<br>
         <% if @participant %>
           <small>(<%= @participant.name %>)</small>
         <% else %>
@@ -17,7 +17,7 @@
   <div class="row">
     <div class="col-lg-4" align="center">
       <select class="form-control" onChange="document.location = this.value" value="GO">
-        <option disabled="true" selected="true">--Selecione a Estatística Aqui--</option> 
+        <option disabled="true" selected="true">--Selecione a Estatística Aqui--</option>
         <option value="<%= statistics_participant_path("all") %>">ESTATÍSTICA GERAL</option>
         <% @baterias.each do |b| %>
           <option value="<%= statistics_participant_path(b[0]) %>"><%= b[1] %></option>
@@ -25,7 +25,7 @@
       </select><br>
       <div class="alert alert-success" role="alert">
         <p>
-          Estas estatísticas são baseadas no que foi informado pelos membros de cada bateria participante da edição de 2015 do interbatuc.
+          Estas estatísticas são baseadas no que foi informado pelos membros de cada bateria participante da edição de 2016 do interbatuc.
         </p>
       </div>
       <div class="alert alert-warning" role="alert">
@@ -48,7 +48,7 @@
 
   <hr>
 
-  <div class="row"> 
+  <div class="row">
     <div class="col-lg-12">
       <%= high_chart("chart_gender", @chart_gender) %>
     </div>
